@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://examinis-heaven.github.io/tv-indonesia-lite/sitemap.xml
