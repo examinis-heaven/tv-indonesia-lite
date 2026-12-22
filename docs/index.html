@@ -200,7 +200,7 @@
             dan daftar saluran otomatis diperbarui tanpa perlu update APK jangka panjang.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="https://github.com/examinis-heaven/tv-indonesia-lite/releases/download/v0.1.1/TVKu-v0.1.1.apk">
+            <a class="btn btn-primary" id="btnDownloadHero" href="https://github.com/examinis-heaven/tv-indonesia-lite/releases/download/v0.1.1/TVKu-v0.1.1.apk">
               ⬇ Unduh TVKu Gratis (1,41 MB)
             </a>
             <a class="btn btn-secondary" href="#channels">
@@ -426,15 +426,15 @@
             Unduh sekali, pasang di Android TV / STB / HP kamu, dan nikmati siaran TV Indonesia tanpa iklan untuk jangka panjang.
           </p>
           <div class="hero-cta" style="margin-bottom:0.85rem;">
-            <a class="btn btn-primary" href="https://github.com/examinis-heaven/tv-indonesia-lite/releases/download/v0.1.1/TVKu-v0.1.1.apk">
+            <a class="btn btn-primary" id="btnDownloadMain" href="https://github.com/examinis-heaven/tv-indonesia-lite/releases/download/v0.1.1/TVKu-v0.1.1.apk">
               ⬇ Unduh TVKu-v0.1.1.apk
             </a>
           </div>
-          <p class="tv-hint" style="margin:0;">v0.1.1 • <code>id.tvku.app</code> • Android 5.0–15+ (API 21–35) • 1,41 MB</p>
+          <p class="tv-hint" id="downloadMeta" style="margin:0;">v0.1.1 • <code>id.tvku.app</code> • Android 5.0–15+ (API 21–35) • 1,41 MB</p>
         </div>
         <div>
           <p style="margin:0 0 0.55rem;font-weight:700;font-size:0.88rem;color:#cbd5e1;">Pasang cepat lewat ADB:</p>
-          <div class="code-box">adb connect IP_TV_BOX:5555<br />adb install -r TVKu-v0.1.1.apk</div>
+          <div class="code-box" id="adbCodeBox">adb connect IP_TV_BOX:5555<br />adb install -r TVKu-v0.1.1.apk</div>
           <p class="tv-hint" style="margin:0.85rem 0 0;">
             Remote: <strong>CH+/CH-</strong> ganti saluran • <strong>0–9</strong> lompat nomor • <strong>OK</strong> daftar saluran • <strong>←/→</strong> info layar.
           </p>
@@ -494,6 +494,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>

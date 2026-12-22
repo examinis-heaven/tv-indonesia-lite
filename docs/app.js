@@ -136,6 +136,56 @@ searchEl?.addEventListener("input", (e) => renderGrid(e.target.value));
 renderPreview();
 renderGrid();
 
+// Auto-fetch latest APK release from GitHub API (zero manual web updates needed!)
+const LATEST_RELEASE_API =
+  "https://api.github.com/repos/examinis-heaven/tv-indonesia-lite/releases/latest";
+
+fetch(LATEST_RELEASE_API)
+  .then((r) => (r.ok ? r.json() : null))
+  .then((rel) => {
+    if (!rel || !rel.tag_name) return;
+    const tag = rel.tag_name;
+    const apkAsset = (rel.assets || []).find((a) =>
+      String(a.name || "").toLowerCase().endsWith(".apk")
+    );
+    const apkUrl = apkAsset ? apkAsset.browser_download_url : null;
+    const apkName = apkAsset ? apkAsset.name : `TVKu-${tag}.apk`;
+    const sizeMb = apkAsset && apkAsset.size
+      ? (apkAsset.size / (1024 * 1024)).toFixed(2).replace(".", ",")
+      : null;
+
+    // Update all version badges
+    document.querySelectorAll(".brand-tag, .js-latest-ver").forEach((el) => {
+      el.textContent = tag;
+    });
+
+    // Update all APK download links & labels
+    if (apkUrl) {
+      document.querySelectorAll('a[href$=".apk"]').forEach((a) => {
+        a.setAttribute("href", apkUrl);
+      });
+    }
+    const dlMain = document.getElementById("btnDownloadMain");
+    if (dlMain) dlMain.textContent = `⬇ Unduh ${apkName}`;
+    const dlHero = document.getElementById("btnDownloadHero");
+    if (dlHero) {
+      dlHero.textContent = sizeMb
+        ? `⬇ Unduh TVKu Gratis (${sizeMb} MB)`
+        : "⬇ Unduh TVKu Gratis";
+    }
+    const dlMeta = document.getElementById("downloadMeta");
+    if (dlMeta && sizeMb) {
+      dlMeta.innerHTML = `${tag} • <code>id.tvku.app</code> • Android 5.0–15+ (API 21–35) • ${sizeMb} MB`;
+    }
+    const adbBox = document.getElementById("adbCodeBox");
+    if (adbBox) {
+      adbBox.innerHTML = `adb connect IP_TV_BOX:5555<br />adb install -r ${escapeHtml(apkName)}`;
+    }
+  })
+  .catch(() => {
+    // Fallback v0.1.1 remains active cleanly
+  });
+
 // Fetch latest channels.json from GitHub Release
 fetch(CHANNELS_JSON_URL)
   .then((r) => (r.ok ? r.json() : null))
