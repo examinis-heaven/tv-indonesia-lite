@@ -1,0 +1,316 @@
+package id.tvku.app
+
+import android.content.Context
+import android.graphics.Color
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.ArrayAdapter
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.hls.HlsMediaSource
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.ui.PlayerView
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var playerView: PlayerView
+    private lateinit var osdBanner: LinearLayout
+    private lateinit var osdChannelNumber: TextView
+    private lateinit var osdChannelName: TextView
+    private lateinit var osdStatus: TextView
+    private lateinit var dialText: TextView
+    private lateinit var channelListPanel: LinearLayout
+    private lateinit var listHeader: TextView
+    private lateinit var channelListView: ListView
+
+    private var player: ExoPlayer? = null
+    private var channels: List<Channel> = emptyList()
+    private var currentIndex = 0
+    private var retryCount = 0
+
+    private val handler = Handler(Looper.getMainLooper())
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val dialBuffer = StringBuilder()
+
+    private val hideOsdRunnable = Runnable {
+        osdBanner.visibility = View.GONE
+    }
+
+    private val commitDialRunnable = Runnable {
+        val targetNum = dialBuffer.toString().toIntOrNull()
+        dialBuffer.clear()
+        dialText.visibility = View.GONE
+        if (targetNum != null) {
+            val idx = channels.indexOfFirst { it.number == targetNum }
+            if (idx >= 0) {
+                playChannel(idx)
+            } else {
+                showStatus("CH $targetNum tidak ditemukan")
+            }
+        }
+    }
+
+    private val retryRunnable = Runnable {
+        if (channels.isNotEmpty() && retryCount < 3) {
+            retryCount++
+            startStream(channels[currentIndex])
+            showStatus("Mencoba ulang ($retryCount/3)...")
+        } else {
+            showStatus("Sinyal lemah — tekan CH+ / CH- untuk ganti")
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        setContentView(R.layout.activity_main)
+        hideSystemBars()
+
+        playerView = findViewById(R.id.playerView)
+        osdBanner = findViewById(R.id.osdBanner)
+        osdChannelNumber = findViewById(R.id.osdChannelNumber)
+        osdChannelName = findViewById(R.id.osdChannelName)
+        osdStatus = findViewById(R.id.osdStatus)
+        dialText = findViewById(R.id.dialText)
+        channelListPanel = findViewById(R.id.channelListPanel)
+        listHeader = findViewById(R.id.listHeader)
+        channelListView = findViewById(R.id.channelListView)
+
+        channels = ChannelRepo.loadLocal(this)
+        val savedIndex = getPreferences(Context.MODE_PRIVATE).getInt("last_index", 0)
+        currentIndex = if (channels.isNotEmpty()) savedIndex.coerceIn(0, channels.lastIndex) else 0
+
+        setupListView()
+        initPlayer()
+
+        if (channels.isNotEmpty()) {
+            playChannel(currentIndex)
+        } else {
+            showStatus("Memuat daftar saluran dari GitHub...")
+        }
+
+        // Background sync from GitHub Release
+        scope.launch {
+            val fresh = ChannelRepo.fetchFromGitHub(this@MainActivity)
+            if (fresh != null && fresh.isNotEmpty()) {
+                val curUrl = channels.getOrNull(currentIndex)?.url
+                channels = fresh
+                setupListView()
+                if (curUrl != null) {
+                    val same = channels.indexOfFirst { it.url == curUrl }
+                    currentIndex = if (same >= 0) same else 0
+                } else {
+                    currentIndex = 0
+                    playChannel(0)
+                }
+            }
+        }
+    }
+
+    private fun hideSystemBars() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+    }
+
+    private fun initPlayer() {
+        player = ExoPlayer.Builder(this).build().also { p ->
+            p.playWhenReady = true
+            p.addListener(object : Player.Listener {
+                override fun onPlaybackStateChanged(playbackState: Int) {
+                    when (playbackState) {
+                        Player.STATE_BUFFERING -> showStatus("Memuat...")
+                        Player.STATE_READY -> {
+                            retryCount = 0
+                            handler.removeCallbacks(retryRunnable)
+                            osdStatus.visibility = View.GONE
+                            scheduleHideOsd()
+                        }
+                        else -> Unit
+                    }
+                }
+
+                override fun onPlayerError(error: PlaybackException) {
+                    handler.removeCallbacks(retryRunnable)
+                    handler.postDelayed(retryRunnable, 2000)
+                    showStatus("Gangguan stream, mencoba ulang...")
+                }
+            })
+            playerView.player = p
+        }
+    }
+
+    private fun setupListView() {
+        listHeader.text = "TV Indonesia (${channels.size})"
+        val labels = channels.map { String.format("%02d  %s", it.number, it.name) }
+        val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, labels) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val v = super.getView(position, convertView, parent) as TextView
+                v.setTextColor(if (position == currentIndex) Color.parseColor("#FFD54F") else Color.WHITE)
+                v.textSize = 17f
+                v.setPadding(16, 14, 16, 14)
+                return v
+            }
+        }
+        channelListView.adapter = adapter
+        channelListView.setOnItemClickListener { _, _, position, _ ->
+            channelListPanel.visibility = View.GONE
+            playChannel(position)
+        }
+    }
+
+    private fun playChannel(index: Int) {
+        if (channels.isEmpty()) return
+        currentIndex = ((index % channels.size) + channels.size) % channels.size
+        retryCount = 0
+        handler.removeCallbacks(retryRunnable)
+
+        getPreferences(Context.MODE_PRIVATE).edit().putInt("last_index", currentIndex).apply()
+
+        val ch = channels[currentIndex]
+        osdChannelNumber.text = String.format("CH %02d", ch.number)
+        osdChannelName.text = ch.name
+        osdStatus.text = "Memuat..."
+        osdStatus.visibility = View.VISIBLE
+        osdBanner.visibility = View.VISIBLE
+        scheduleHideOsd(5000)
+
+        startStream(ch)
+        (channelListView.adapter as? ArrayAdapter<*>)?.notifyDataSetChanged()
+    }
+
+    private fun startStream(ch: Channel) {
+        val p = player ?: return
+        val httpFactory = DefaultHttpDataSource.Factory()
+            .setAllowCrossProtocolRedirects(true)
+            .setConnectTimeoutMs(8000)
+            .setReadTimeoutMs(10000)
+            .setUserAgent(if (ch.userAgent.isNotEmpty()) ch.userAgent else "Mozilla/5.0 (Linux; Android TV) TVKu/1.0")
+
+        if (ch.referer.isNotEmpty()) {
+            httpFactory.setDefaultRequestProperties(mapOf("Referer" to ch.referer))
+        }
+
+        val mediaItem = MediaItem.fromUri(ch.url)
+        val source = if (ch.url.contains(".m3u8", ignoreCase = true)) {
+            HlsMediaSource.Factory(httpFactory).createMediaSource(mediaItem)
+        } else {
+            DefaultMediaSourceFactory(httpFactory).createMediaSource(mediaItem)
+        }
+
+        p.setMediaSource(source)
+        p.prepare()
+        p.playWhenReady = true
+    }
+
+    private fun showStatus(msg: String) {
+        osdStatus.text = msg
+        osdStatus.visibility = View.VISIBLE
+        osdBanner.visibility = View.VISIBLE
+        scheduleHideOsd(4000)
+    }
+
+    private fun scheduleHideOsd(delayMs: Long = 3000) {
+        handler.removeCallbacks(hideOsdRunnable)
+        handler.postDelayed(hideOsdRunnable, delayMs)
+    }
+
+    private fun toggleChannelList() {
+        if (channelListPanel.visibility == View.VISIBLE) {
+            channelListPanel.visibility = View.GONE
+        } else {
+            channelListPanel.visibility = View.VISIBLE
+            channelListView.setSelection(currentIndex)
+            channelListView.requestFocus()
+        }
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        // When channel list is open, let ListView handle Up/Down/Center
+        if (channelListPanel.visibility == View.VISIBLE) {
+            return when (keyCode) {
+                KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_MENU -> {
+                    channelListPanel.visibility = View.GONE
+                    true
+                }
+                else -> super.onKeyDown(keyCode, event)
+            }
+        }
+
+        return when (keyCode) {
+            KeyEvent.KEYCODE_CHANNEL_UP, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_MEDIA_NEXT -> {
+                playChannel(currentIndex + 1)
+                true
+            }
+            KeyEvent.KEYCODE_CHANNEL_DOWN, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_MEDIA_PREVIOUS -> {
+                playChannel(currentIndex - 1)
+                true
+            }
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_LIST -> {
+                toggleChannelList()
+                true
+            }
+            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_INFO -> {
+                if (channels.isNotEmpty()) {
+                    val ch = channels[currentIndex]
+                    osdChannelNumber.text = String.format("CH %02d", ch.number)
+                    osdChannelName.text = ch.name
+                    osdBanner.visibility = View.VISIBLE
+                    scheduleHideOsd(3000)
+                }
+                true
+            }
+            in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 -> {
+                val digit = keyCode - KeyEvent.KEYCODE_0
+                if (dialBuffer.length < 3) dialBuffer.append(digit)
+                dialText.text = dialBuffer.toString()
+                dialText.visibility = View.VISIBLE
+                handler.removeCallbacks(commitDialRunnable)
+                handler.postDelayed(commitDialRunnable, 1200)
+                true
+            }
+            else -> super.onKeyDown(keyCode, event)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        hideSystemBars()
+        player?.playWhenReady = true
+    }
+
+    override fun onPause() {
+        super.onPause()
+        player?.playWhenReady = false
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        handler.removeCallbacksAndMessages(null)
+        scope.cancel()
+        player?.release()
+        player = null
+    }
+}

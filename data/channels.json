@@ -1,0 +1,536 @@
+{
+  "version": "2026.12.22.1216",
+  "updatedAt": "2026-12-22T12:16:55.908769+00:00",
+  "source": "github-release",
+  "count": 100,
+  "channels": [
+    {
+      "number": 1,
+      "name": "TVRI World (1080p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8"
+    },
+    {
+      "number": 2,
+      "name": "tvOne HD (720p)",
+      "url": "https://op-group1-densxvisionhd-1.dens.tv/h/h40/01.m3u8",
+      "referer": "https://www.dens.tv/",
+      "userAgent": "DENSGO/3.00.00 (Linux;Android 15.0.0;) ExoPlayerLib/2.19.1"
+    },
+    {
+      "number": 3,
+      "name": "BTV (1080p)",
+      "url": "https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/master.m3u8"
+    },
+    {
+      "number": 4,
+      "name": "CNN Indonesia",
+      "url": "https://video.detik.com/livecnn/smil:cnntv/chunklist_w268557525_b384000_sleng.m3u8",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+    },
+    {
+      "number": 5,
+      "name": "CNBC Indonesia",
+      "url": "https://video.detik.com/livecnbc/smil:cnbctv/chunklist_w1279679883_b384000_sleng.m3u8",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+    },
+    {
+      "number": 6,
+      "name": "Nusantara TV (1080p)",
+      "url": "https://nusantaratv.siar.us/nusantaratv/live/playlist.m3u8"
+    },
+    {
+      "number": 7,
+      "name": "Moji (480p)",
+      "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h207/01.m3u8"
+    },
+    {
+      "number": 8,
+      "name": "DAAI TV",
+      "url": "https://pull.daaiplus.com/live-DAAIPLUS/live-DAAIPLUS_HD.m3u8"
+    },
+    {
+      "number": 9,
+      "name": "BRTV (720p)",
+      "url": "https://5bf7b725107e5.streamlock.net/brtv/brtv/playlist.m3u8"
+    },
+    {
+      "number": 10,
+      "name": "Jawa Pos TV Jakarta (720p)",
+      "url": "http://122.248.43.242:1935/JAWAPOSTVJKT/_definst_/myStream/playlist.m3u8"
+    },
+    {
+      "number": 11,
+      "name": "JTV Kediri (1080p) [Not 24/7]",
+      "url": "http://122.248.43.242:1935/JTVKEDIRI/_definst_/myStream/playlist.m3u8"
+    },
+    {
+      "number": 12,
+      "name": "JTV Madiun (720p)",
+      "url": "http://122.248.43.242:1935/JTVMADIUN/_definst_/myStream/playlist.m3u8"
+    },
+    {
+      "number": 13,
+      "name": "JTV Malang (480p)",
+      "url": "http://122.248.43.242:1935/JTVMALANG/_definst_/myStream/playlist.m3u8"
+    },
+    {
+      "number": 14,
+      "name": "TVRI Jakarta (576i) [Not 24/7]",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8"
+    },
+    {
+      "number": 15,
+      "name": "TVRI Aceh (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Aceh/hls/Aceh.m3u8"
+    },
+    {
+      "number": 16,
+      "name": "TVRI Bali (480p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Bali/hls/Bali.m3u8"
+    },
+    {
+      "number": 17,
+      "name": "TVRI Central Java (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Jateng/hls/Jateng.m3u8"
+    },
+    {
+      "number": 18,
+      "name": "TVRI Central Sulawesi (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Sulteng/hls/Sulteng.m3u8"
+    },
+    {
+      "number": 19,
+      "name": "TVRI East Java (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Jatim/hls/Jatim.m3u8"
+    },
+    {
+      "number": 20,
+      "name": "TVRI East Kalimantan (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Kaltim/hls/Kaltim.m3u8"
+    },
+    {
+      "number": 21,
+      "name": "TVRI Gorontalo (480p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Gorontalo/hls/Gorontalo.m3u8"
+    },
+    {
+      "number": 22,
+      "name": "TVRI Jambi (720p) [Not 24/7]",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Jambi/hls/Jambi.m3u8"
+    },
+    {
+      "number": 23,
+      "name": "TVRI Lampung (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Lampung/hls/Lampung.m3u8"
+    },
+    {
+      "number": 24,
+      "name": "TVRI Maluku (480p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Ambon/hls/Ambon.m3u8"
+    },
+    {
+      "number": 25,
+      "name": "TVRI North Sulawesi (1080p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Sulut/hls/Sulut.m3u8"
+    },
+    {
+      "number": 26,
+      "name": "TVRI North Sumatra (1080p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Sumut/hls/Sumut.m3u8"
+    },
+    {
+      "number": 27,
+      "name": "TVRI Papua (480p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Papua/hls/Papua.m3u8"
+    },
+    {
+      "number": 28,
+      "name": "TVRI Riau (720p) [Not 24/7]",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Riau/hls/Riau.m3u8"
+    },
+    {
+      "number": 29,
+      "name": "TVRI South Kalimantan (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Kalsel/hls/Kalsel.m3u8"
+    },
+    {
+      "number": 30,
+      "name": "TVRI South Sulawesi (480p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Sulsel/hls/Sulsel.m3u8"
+    },
+    {
+      "number": 31,
+      "name": "TVRI South Sumatra (480p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Sumsel/hls/Sumsel.m3u8"
+    },
+    {
+      "number": 32,
+      "name": "TVRI Southeast Sulawesi (480p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Sultra/hls/Sultra.m3u8"
+    },
+    {
+      "number": 33,
+      "name": "TVRI West Java (480p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Jabar/hls/Jabar.m3u8"
+    },
+    {
+      "number": 34,
+      "name": "TVRI West Kalimantan (480p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Kalbar/hls/Kalbar.m3u8"
+    },
+    {
+      "number": 35,
+      "name": "TVRI West Nusa Tenggara (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/NTB/hls/NTB.m3u8"
+    },
+    {
+      "number": 36,
+      "name": "TVRI West Papua (1080p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Pabar/hls/Pabar.m3u8"
+    },
+    {
+      "number": 37,
+      "name": "TVRI West Sulawesi (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Sulbar/hls/Sulbar.m3u8"
+    },
+    {
+      "number": 38,
+      "name": "TVRI West Sumatra (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Sumbar/hls/Sumbar.m3u8"
+    },
+    {
+      "number": 39,
+      "name": "TVRI Yogyakarta (720p)",
+      "url": "https://ott-balancer.tvri.go.id/live/eds/Jogjakarta/hls/Jogjakarta.m3u8"
+    },
+    {
+      "number": 40,
+      "name": "Ahsan TV",
+      "url": "https://5bf7b725107e5.streamlock.net/ahsantv/ahsantv/playlist.m3u8"
+    },
+    {
+      "number": 41,
+      "name": "Al Wafa Tarim (720p)",
+      "url": "https://ammedia.siar.us/ammedia/live/playlist.m3u8"
+    },
+    {
+      "number": 42,
+      "name": "Angel TV Indonesia (720p)",
+      "url": "https://janya-digimix.akamaized.net/vglive-sk-234616/indonesia/ngrp:angelindonesia_all/playlist.m3u8"
+    },
+    {
+      "number": 43,
+      "name": "Astro Blitar TV (720p)",
+      "url": "https://5bf7b725107e5.streamlock.net/abtv/abtv/playlist.m3u8",
+      "referer": "https://abtelevisi.com/"
+    },
+    {
+      "number": 44,
+      "name": "Balikpapan TV (720p)",
+      "url": "http://122.248.43.242:1935/BALIKPAPANTV/_definst_/myStream/playlist.m3u8"
+    },
+    {
+      "number": 45,
+      "name": "Bandung TV (360p)",
+      "url": "http://202.150.153.254:65500/bandungtvWEBSITE.m3u8"
+    },
+    {
+      "number": 46,
+      "name": "Banjar TV (720p) [Not 24/7]",
+      "url": "https://banjartv.siar.us/banjartv/live/playlist.m3u8"
+    },
+    {
+      "number": 47,
+      "name": "Banten TV (720p) [Not 24/7]",
+      "url": "https://5bf7b725107e5.streamlock.net/bantentv/bantentv/playlist.m3u8"
+    },
+    {
+      "number": 48,
+      "name": "Batam TV (480p) [Not 24/7]",
+      "url": "http://122.248.43.242:1935/BATAMTV/_definst_/myStream/playlist.m3u8"
+    },
+    {
+      "number": 49,
+      "name": "BMS TV (720p) [Not 24/7]",
+      "url": "https://5bf7b725107e5.streamlock.net/bmstv/bmstv/playlist.m3u8"
+    },
+    {
+      "number": 50,
+      "name": "Bungo TV (480p) [Not 24/7]",
+      "url": "https://5bf7b725107e5.streamlock.net/bungotv/bungotv/playlist.m3u8"
+    },
+    {
+      "number": 51,
+      "name": "Caruban TV (1080p)",
+      "url": "https://stream.carubantv.id/hls/0/stream.m3u8",
+      "referer": "https://stream.carubantv.id"
+    },
+    {
+      "number": 52,
+      "name": "CCTV-15 (720p)",
+      "url": "http://74.91.26.218:82/live/cctv15hd.m3u8"
+    },
+    {
+      "number": 53,
+      "name": "Dens Food Channel [Not 24/7]",
+      "url": "https://op-flashcon-digdayahd-1.dens.tv/h/h221/02.m3u8"
+    },
+    {
+      "number": 54,
+      "name": "Dhoho TV (720p)",
+      "url": "https://dhohotv.siar.us/dhohotv/live/playlist.m3u8"
+    },
+    {
+      "number": 55,
+      "name": "DMI TV (576i)",
+      "url": "https://tvstreamcast.com/tawaftv.m3u8"
+    },
+    {
+      "number": 56,
+      "name": "dTVi",
+      "url": "https://e.siar.us/live/dtvi.m3u8"
+    },
+    {
+      "number": 57,
+      "name": "Duta TV (360p) [Not 24/7]",
+      "url": "https://dutatv.siar.us/dutatv/live/playlist.m3u8"
+    },
+    {
+      "number": 58,
+      "name": "Efarina TV (720p)",
+      "url": "https://live.efarinatv.com/hls/bgtaufikganteng.m3u8",
+      "referer": "https://live.efarinatv.net/"
+    },
+    {
+      "number": 59,
+      "name": "Ficom Channel (720p)",
+      "url": "https://v3.siar.us/ficomchannel/live/playlist.m3u8"
+    },
+    {
+      "number": 60,
+      "name": "I Am Channel (576p)",
+      "url": "https://61146e7ab7a66.streamlock.net:8089/tes/1/chunklist.m3u8",
+      "referer": "https://iamchannel.org/"
+    },
+    {
+      "number": 61,
+      "name": "Indonesiana.TV (720p)",
+      "url": "https://tvstreamcast.com/indonesiana.m3u8",
+      "referer": "https://indonesiana.tv/"
+    },
+    {
+      "number": 62,
+      "name": "Jambi TV",
+      "url": "https://jambitv.globaldigitalcore.com/hls/sah5tu7Eiveepohyieyie3OoteL2anga.m3u8"
+    },
+    {
+      "number": 63,
+      "name": "Jek TV (720p) [Not 24/7]",
+      "url": "http://27.124.81.245:1935/jektv/myStream/playlist.m3u8",
+      "referer": "http://jektv.co.id/livestreaming/"
+    },
+    {
+      "number": 64,
+      "name": "Jogja Istimewa TV (720p)",
+      "url": "http://103.255.15.222:1935/tv/jitv_720p/playlist.m3u8"
+    },
+    {
+      "number": 65,
+      "name": "Jogja TV (720p) [Not 24/7]",
+      "url": "https://stream.jogjatv.co.id/jtvlive/stream/index.m3u8"
+    },
+    {
+      "number": 66,
+      "name": "Kawanua TV (720p)",
+      "url": "http://122.248.43.242:1935/KAWANUATV/_definst_/myStream/playlist.m3u8"
+    },
+    {
+      "number": 67,
+      "name": "Kilisuci TV",
+      "url": "https://5bf7b725107e5.streamlock.net/kstv/kstv/playlist.m3u8"
+    },
+    {
+      "number": 68,
+      "name": "Lingkar TV",
+      "url": "https://lingkartv.my.id/hls/lingkartv.m3u8"
+    },
+    {
+      "number": 69,
+      "name": "Madani TV (720p)",
+      "url": "https://stream.asianastream.com/madani/madanitv.smil/playlist.m3u8"
+    },
+    {
+      "number": 70,
+      "name": "MGSTV (360p) [Not 24/7]",
+      "url": "https://mgstv.siar.us/live/mgstv.m3u8",
+      "referer": "https://mgstv.co.id/live-streaming/"
+    },
+    {
+      "number": 71,
+      "name": "MQTV (720p) [Not 24/7]",
+      "url": "https://5bf7b725107e5.streamlock.net/mqtv/mqtv/playlist.m3u8"
+    },
+    {
+      "number": 72,
+      "name": "Music Information Channel (720p)",
+      "url": "https://mic.siar.us/mic/live/mic.m3u8",
+      "referer": "https://mic-indo.com/live"
+    },
+    {
+      "number": 73,
+      "name": "PKTV (480p)",
+      "url": "https://streaming.id18.tunnel.my.id/hls/stream.m3u8",
+      "referer": "https://pktvkaltim.com/acara/live-content/?noamp=mobile"
+    },
+    {
+      "number": 74,
+      "name": "PONTV (720p)",
+      "url": "http://122.248.43.242:1935/PONTV/_definst_/myStream/playlist.m3u8"
+    },
+    {
+      "number": 75,
+      "name": "Radar Tasikmalaya TV (720p) [Not 24/7]",
+      "url": "https://v2.siar.us/radartasikmalaya/live/playlist.m3u8"
+    },
+    {
+      "number": 76,
+      "name": "RCTV (720p) [Not 24/7]",
+      "url": "https://v10.siar.us/rctv/live/playlist.m3u8",
+      "referer": "https://www.radarcirebon.tv/livestreaming/"
+    },
+    {
+      "number": 77,
+      "name": "Riau TV (1080p) [Not 24/7]",
+      "url": "http://122.248.43.242:1935/RIAUTV/_definst_/myStream/playlist.m3u8"
+    },
+    {
+      "number": 78,
+      "name": "Rodja TV (720p)",
+      "url": "https://rodjatv.com/rodjatv/live.m3u8"
+    },
+    {
+      "number": 79,
+      "name": "Salam TV (720p)",
+      "url": "https://live.salamtelevisi.com/hls/0/stream.m3u8",
+      "referer": "salamtelevisi.com"
+    },
+    {
+      "number": 80,
+      "name": "Salira TV (720p)",
+      "url": "https://live.salira.tv/p/3870/hybrid/play.m3u8"
+    },
+    {
+      "number": 81,
+      "name": "Sampit TV (720p) [Not 24/7]",
+      "url": "https://sampit-tv.siar.us/live/sampit-tv.m3u8"
+    },
+    {
+      "number": 82,
+      "name": "Sangaji TV (720p)",
+      "url": "https://cdn.adyadigitalteknologi.com:8090/vod/relay.m3u8",
+      "referer": "https://sangajitv.co.id/"
+    },
+    {
+      "number": 83,
+      "name": "Selaparang TV (720p) [Not 24/7]",
+      "url": "https://selaparangtv.siar.us/live/selaparangtv.m3u8",
+      "referer": "selaparangtv.net"
+    },
+    {
+      "number": 84,
+      "name": "SMTV (720p)",
+      "url": "https://e.siar.us/live/smtv.m3u8",
+      "referer": "https://smtv.digital/"
+    },
+    {
+      "number": 85,
+      "name": "Stara TV (720p)",
+      "url": "https://stream.staratv.id/hls/0/stream.m3u8",
+      "referer": "https://stream.staratv.id/"
+    },
+    {
+      "number": 86,
+      "name": "Stara TV Bandung (1080p)",
+      "url": "https://bandung.staratv.id/hls/0/stream.m3u8",
+      "referer": "https://bandung.staratv.id/"
+    },
+    {
+      "number": 87,
+      "name": "Stara TV Bojonegoro (720p)",
+      "url": "https://bojonegoro.staratv.id/hls/stream.m3u8",
+      "referer": "https://bojonegoro.staratv.id/"
+    },
+    {
+      "number": 88,
+      "name": "Stara TV Cianjur (720p)",
+      "url": "https://cianjur.staratv.id/hls/0/stream.m3u8",
+      "referer": "https://cianjur.staratv.id/"
+    },
+    {
+      "number": 89,
+      "name": "Stara TV Jakarta (1080p)",
+      "url": "https://jakarta.staratv.id/hls/0/stream.m3u8",
+      "referer": "https://jakarta.staratv.id/"
+    },
+    {
+      "number": 90,
+      "name": "Stara TV Malang (1080p)",
+      "url": "https://malang.staratv.id/hls/0/stream.m3u8",
+      "referer": "https://malang.staratv.id/"
+    },
+    {
+      "number": 91,
+      "name": "Stara TV Parahyangan (720p)",
+      "url": "https://parahyangan.staratv.id/hls/0/stream.m3u8",
+      "referer": "https://parahyangan.staratv.id/"
+    },
+    {
+      "number": 92,
+      "name": "Suara Surabaya Visual Radio (720p)",
+      "url": "https://ssfm.siar.us/ssfm/live/playlist.m3u8",
+      "referer": "https://www.suarasurabaya.net/"
+    },
+    {
+      "number": 93,
+      "name": "TATV (720p) [Not 24/7]",
+      "url": "https://v2.siar.us/tatv/live.sdp/playlist.m3u8"
+    },
+    {
+      "number": 94,
+      "name": "The Indonesia Channel (1080p)",
+      "url": "https://restreamer.indonusa.id:8443/d5f4ad43-1b5a-4b0f-8bef-5b37224ed221.m3u8"
+    },
+    {
+      "number": 95,
+      "name": "TV 9 Nusantara (720p)",
+      "url": "https://5bf7b725107e5.streamlock.net/tv9/tv9/playlist.m3u8"
+    },
+    {
+      "number": 96,
+      "name": "TV Mu (720p) [Not 24/7]",
+      "url": "https://e.siar.us/live/tvmu.m3u8"
+    },
+    {
+      "number": 97,
+      "name": "TV Tabalong (720p) [Not 24/7]",
+      "url": "https://5bf7b725107e5.streamlock.net/tvtabalong/tvtabalong/playlist.m3u8"
+    },
+    {
+      "number": 98,
+      "name": "U Channel",
+      "url": "https://srs.u-channel.tv/live/uchannel-tv.m3u8",
+      "referer": "https://www.u-channel.tv"
+    },
+    {
+      "number": 99,
+      "name": "USM TV (1080p)",
+      "url": "https://play.fsa-stream.my.id/hls/siaran.m3u8",
+      "referer": "https://usmtv.id/live-tv/"
+    },
+    {
+      "number": 100,
+      "name": "YOY International (576p)",
+      "url": "https://gist.githubusercontent.com/iptvonlinetv/8a6b2f12e5e968537378f1245cea02c9/raw/78bf84476f8e24cc8ea9d5ac24855078c61b18db/udp305.575.530:3030.m3u8"
+    }
+  ]
+}
