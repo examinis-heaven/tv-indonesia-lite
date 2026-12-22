@@ -46,8 +46,8 @@ function renderPreview() {
   osdName.textContent = ch.name;
   centerName.textContent = ch.name;
   osdRes.textContent = ch.name.includes("HD")
-    ? "AUTO • 720p (Smart)"
-    : "AUTO • 480p–720p";
+    ? "OTOMATIS • 720p (Pintar)"
+    : "OTOMATIS • 480p–720p";
 }
 
 btnNext?.addEventListener("click", () => {
