@@ -220,13 +220,13 @@ class MainActivity : AppCompatActivity() {
         }
         trackSelector = selector
 
-        // Smart buffer tuned for unstable / choppy home Wi-Fi or mobile internet
+        // Deep 30s–60s buffer tuned for unstable networks (stays slightly behind live for smooth playback)
         val loadControl = DefaultLoadControl.Builder()
             .setBufferDurationsMs(
-                /* minBufferMs = */ 15_000,
-                /* maxBufferMs = */ 50_000,
-                /* bufferForPlaybackMs = */ 2_500,
-                /* bufferForPlaybackAfterRebufferMs = */ 5_000
+                /* minBufferMs = */ 30_000,
+                /* maxBufferMs = */ 60_000,
+                /* bufferForPlaybackMs = */ 3_000,
+                /* bufferForPlaybackAfterRebufferMs = */ 6_000
             )
             .setPrioritizeTimeOverSizeThresholds(true)
             .build()
@@ -394,7 +394,17 @@ class MainActivity : AppCompatActivity() {
         }
 
         val errorPolicy = DefaultLoadErrorHandlingPolicy(/* minimumLoadableRetryCount = */ 5)
-        val mediaItem = MediaItem.fromUri(ch.url)
+        // Intentionally sit ~30s behind live edge so ExoPlayer can cushion future segments smoothly
+        val mediaItem = MediaItem.Builder()
+            .setUri(ch.url)
+            .setLiveConfiguration(
+                MediaItem.LiveConfiguration.Builder()
+                    .setTargetOffsetMs(30_000L)
+                    .setMinOffsetMs(10_000L)
+                    .setMaxOffsetMs(60_000L)
+                    .build()
+            )
+            .build()
         val source = if (ch.url.contains(".m3u8", ignoreCase = true)) {
             HlsMediaSource.Factory(httpFactory)
                 .setLoadErrorHandlingPolicy(errorPolicy)
