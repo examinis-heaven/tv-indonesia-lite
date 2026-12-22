@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TVKu — Stream TV Indonesia Super Ringan (1,41 MB) untuk Android TV</title>
   <meta name="description" content="Download TVKu gratis: aplikasi streaming TV Indonesia tanpa kabel paling ringan (1,41 MB) untuk Android TV, STB RAM 1 GB, dan HP. Langsung fullscreen, CH+/CH- seperti TV lama, Smart Auto-Resolution, tanpa iklan & tanpa update APK jangka panjang." />
-  <meta name="keywords" content="aplikasi TV Indonesia ringan, streaming TV Indonesia gratis tanpa kabel, IPTV Android TV ringan 1GB RAM, alternatif Televizo TiviMate gratis, nonton TV digital tanpa antena STB Android, APK TV online tanpa iklan, TVRI RCTI MNCTV SCTV Indosiar Trans TV Trans7 live" />
+  <meta name="keywords" content="aplikasi TV Indonesia ringan, streaming TV Indonesia gratis, nonton TV online tanpa kabel, TV digital tanpa antena, IPTV Android TV ringan, IPTV STB RAM 1 GB, APK TV online tanpa iklan, alternatif Televizo gratis, alternatif TiviMate gratis, alternatif OTT Navigator, TV Indonesia Android TV, nonton RCTI online gratis, nonton SCTV online, nonton Indosiar live, nonton MNCTV, nonton Trans TV, nonton Trans7, nonton TVRI nasional, nonton tvOne, nonton Kompas TV, nonton ANTV, nonton RTV, nonton CNN Indonesia, nonton CNBC Indonesia, nonton BTV, nonton Moji, TV box Amlogic IPTV, aplikasi STB HG680P B860H, TVKu, tvku is-fast my id, aplikasi TV open source Kotlin" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <meta name="theme-color" content="#00E5BC" />
   <link rel="canonical" href="https://tvku.is-fast.my.id/" />
@@ -49,13 +49,29 @@
       {
         "@type": "SoftwareApplication",
         "name": "TVKu",
-        "operatingSystem": "Android 5.0+, Android TV, Google TV, STB Android",
+        "alternateName": ["TVKu Android TV", "TV Indonesia Lite", "TVKu IPTV"],
+        "operatingSystem": "Android 5.0+, Android TV, Google TV, STB Android (Amlogic, Allwinner, Rockchip)",
         "applicationCategory": "EntertainmentApplication",
         "softwareVersion": "0.1.0",
         "fileSize": "1.41MB",
+        "inLanguage": "id-ID",
+        "isAccessibleForFree": true,
         "downloadUrl": "https://github.com/examinis-heaven/tv-indonesia-lite/releases/download/v0.1.0/TVKu-v0.1.0.apk",
         "installUrl": "https://github.com/examinis-heaven/tv-indonesia-lite/releases/download/v0.1.0/TVKu-v0.1.0.apk",
-        "description": "Aplikasi streaming TV Indonesia super ringan (1,41 MB) berbasis Kotlin & Media3 ExoPlayer. Langsung fullscreen, ganti channel CH+/CH-, Smart Auto-Resolution, gratis tanpa iklan, dan daftar saluran otomatis update dari GitHub Releases tanpa perlu update APK jangka panjang.",
+        "screenshot": "https://tvku.is-fast.my.id/og-image.png",
+        "keywords": "aplikasi TV Indonesia ringan, streaming TV tanpa kabel, IPTV Android TV 1GB RAM, alternatif Televizo TiviMate, TV digital tanpa antena, APK TV tanpa iklan",
+        "description": "Aplikasi streaming TV Indonesia super ringan (1,41 MB) berbasis Kotlin & Media3 ExoPlayer. Langsung fullscreen, ganti channel CH+/CH-, Smart Auto-Resolution, gratis tanpa iklan, dan daftar saluran otomatis update tanpa perlu update APK jangka panjang.",
+        "featureList": [
+          "Ukuran APK sangat kecil hanya 1,41 MB (R8-shrunk, hemat RAM & penyimpanan)",
+          "Langsung fullscreen memutar saluran terakhir saat dibuka tanpa menu rumit",
+          "Kontrol remote TV klasik: CH+/CH-, tombol angka 0-9, dan OK daftar saluran",
+          "Smart Auto-Resolution otomatis menyesuaikan layar fisik & kapasitas RAM TV",
+          "Hardware decoding H.264/HEVC via Media3 ExoPlayer agar anti lag di STB 1 GB RAM",
+          "Daftar saluran otomatis diperbarui dari cloud tanpa perlu update APK jangka panjang",
+          "115+ saluran TV Indonesia aktif (23 TV nasional di nomor kecil CH 01–23)",
+          "Kompatibel Android 5.0 Lollipop hingga Android 15+ (Android TV, Google TV, STB, HP)",
+          "100% gratis, tanpa iklan, tanpa akun, open source"
+        ],
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -63,14 +79,52 @@
         }
       },
       {
+        "@type": "HowTo",
+        "name": "Cara Install TVKu di Android TV, Google TV, atau STB Android",
+        "description": "Panduan memasang aplikasi streaming TV Indonesia ringan TVKu (1,41 MB) di TV Box atau HP Android.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Unduh APK TVKu",
+            "text": "Download file TVKu-v0.1.0.apk (1,41 MB) langsung dari halaman resmi tvku.is-fast.my.id."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Pasang ke TV Box atau HP",
+            "text": "Buka file APK melalui File Manager (izinkan install dari sumber tidak dikenal), atau jalankan adb install -r TVKu-v0.1.0.apk melalui ADB."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Tonton TV Fullscreen",
+            "text": "Buka aplikasi TVKu. Siaran TV Indonesia langsung tampil fullscreen. Gunakan tombol CH+/CH- untuk pindah saluran, angka 0-9 untuk lompat nomor, atau OK untuk membuka daftar saluran."
+          }
+        ]
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Apa bedanya TVKu dengan Televizo, TiviMate, atau Kodi?",
+            "name": "Apa rekomendasi aplikasi TV Indonesia gratis dan paling ringan untuk Android TV RAM 1 GB?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "TVKu berukuran hanya 1,41 MB (10x–70x lebih kecil), langsung fullscreen tanpa input M3U manual, memakai kontrol remote CH+/CH- seperti TV lama, memiliki Smart Auto-Resolution, 100% gratis tanpa iklan, dan daftar salurannya otomatis diperbarui dari GitHub Releases."
+              "text": "TVKu adalah salah satu pilihan paling ringan karena ukuran APK-nya hanya 1,41 MB, memakai hardware decoding Media3 ExoPlayer, bebas iklan, langsung fullscreen seperti TV lama, dan dilengkapi fitur Smart Auto-Resolution."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apa bedanya TVKu dengan Televizo, TiviMate, OTT Navigator, atau Kodi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TVKu berukuran hanya 1,41 MB (10x–70x lebih kecil), langsung fullscreen tanpa input M3U manual, memakai tombol CH+/CH- seperti TV lama, memiliki Smart Auto-Resolution, 100% gratis tanpa iklan, dan daftar salurannya otomatis diperbarui tanpa perlu update APK jangka panjang."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara nonton TV Indonesia tanpa antena dan tanpa kabel di Android TV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cukup hubungkan Android TV atau STB Android ke Wi-Fi, install APK TVKu (1,41 MB), lalu buka aplikasinya. Seluruh 115+ saluran TV Indonesia aktif (termasuk TVRI, RCTI, MNCTV, SCTV, Indosiar, Trans TV, Trans7, ANTV, tvOne, Kompas TV, RTV, CNN, CNBC) langsung siap ditonton."
             }
           },
           {
@@ -83,7 +137,7 @@
           },
           {
             "@type": "Question",
-            "name": "Apakah lancar di STB Android TV RAM 1 GB?",
+            "name": "Apakah lancar di STB Android TV RAM 1 GB seperti HG680P, B860H, atau Amlogic?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Sangat lancar. TVKu memakai R8 shrinking (1,41 MB), akselerasi hardware H.264/HEVC via Media3 ExoPlayer, serta Smart Auto-Resolution yang otomatis membatasi resolusi dan bitrate sesuai layar & RAM TV."
@@ -91,10 +145,18 @@
           },
           {
             "@type": "Question",
-            "name": "Versi Android apa saja yang didukung?",
+            "name": "Versi Android apa saja yang didukung TVKu?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Mendukung Android 5.0 Lollipop (API 21) hingga Android 15+ (API 35) pada Android TV, Google TV, STB Android, dan HP Android."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah TVKu gratis, aman, dan bebas iklan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ya. TVKu 100% gratis, tanpa iklan, tanpa pelacak, tanpa login akun, dan kode sumbernya terbuka (open-source) di GitHub."
             }
           }
         ]
@@ -426,10 +488,7 @@
       </div>
       <div class="footer-col">
         <h4>Resources</h4>
-        <a href="https://github.com/examinis-heaven/tv-indonesia-lite" target="_blank" rel="noopener">GitHub Repo</a>
-        <a href="https://github.com/examinis-heaven/tv-indonesia-lite/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="llms.txt">llms.txt (GEO)</a>
-        <a href="sitemap.xml">sitemap.xml</a>
+        <a href="https://github.com/examinis-heaven/tv-indonesia-lite" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
