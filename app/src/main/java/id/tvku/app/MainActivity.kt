@@ -1,7 +1,10 @@
 package id.tvku.app
 
+import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Color
+import android.graphics.Point
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -20,10 +23,13 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
+import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
 import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,6 +50,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var channelListView: ListView
 
     private var player: ExoPlayer? = null
+    private var trackSelector: DefaultTrackSelector? = null
+    private var smartMaxW = 1280
+    private var smartMaxH = 720
+    private var activeResLabel = "AUTO"
     private var channels: List<Channel> = emptyList()
     private var currentIndex = 0
     private var retryCount = 0
@@ -135,31 +145,91 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun initPlayer() {
-        player = ExoPlayer.Builder(this).build().also { p ->
-            p.playWhenReady = true
-            p.addListener(object : Player.Listener {
-                override fun onPlaybackStateChanged(playbackState: Int) {
-                    when (playbackState) {
-                        Player.STATE_BUFFERING -> showStatus("Memuat...")
-                        Player.STATE_READY -> {
-                            retryCount = 0
-                            handler.removeCallbacks(retryRunnable)
-                            osdStatus.visibility = View.GONE
-                            scheduleHideOsd()
-                        }
-                        else -> Unit
-                    }
-                }
-
-                override fun onPlayerError(error: PlaybackException) {
-                    handler.removeCallbacks(retryRunnable)
-                    handler.postDelayed(retryRunnable, 2000)
-                    showStatus("Gangguan stream, mencoba ulang...")
-                }
-            })
-            playerView.player = p
+    private fun detectSmartResolutionLimit() {
+        val (dispW, dispH) = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val bounds = windowManager.currentWindowMetrics.bounds
+            bounds.width() to bounds.height()
+        } else {
+            val p = Point()
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay.getRealSize(p)
+            p.x to p.y
         }
+        val am = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val memInfo = ActivityManager.MemoryInfo()
+        am.getMemoryInfo(memInfo)
+        val totalRamMb = memInfo.totalMem / (1024L * 1024L)
+
+        // Cap resolution to TV's real screen & RAM so 1GB/720p TVs never lag
+        val w = maxOf(dispW, dispH).coerceAtLeast(854)
+        val h = minOf(dispW, dispH).coerceAtLeast(480)
+        if (totalRamMb <= 1200L || h <= 720) {
+            smartMaxW = minOf(w, 1280)
+            smartMaxH = minOf(h, 720)
+        } else if (h <= 1080) {
+            smartMaxW = 1920
+            smartMaxH = 1080
+        } else {
+            smartMaxW = w
+            smartMaxH = h
+        }
+    }
+
+    private fun initPlayer() {
+        detectSmartResolutionLimit()
+        val maxBitrate = if (smartMaxH <= 720) 4_500_000 else 8_500_000
+        val bandwidthMeter = DefaultBandwidthMeter.Builder(this).build()
+        val selector = DefaultTrackSelector(this).apply {
+            setParameters(
+                buildUponParameters()
+                    .setMaxVideoSize(smartMaxW, smartMaxH)
+                    .setViewportSize(smartMaxW, smartMaxH, true)
+                    .setMaxVideoBitrate(maxBitrate)
+                    .setForceLowestBitrate(false)
+                    .setExceedVideoConstraintsIfNecessary(true)
+                    .setExceedRendererCapabilitiesIfNecessary(true)
+            )
+        }
+        trackSelector = selector
+
+        player = ExoPlayer.Builder(this)
+            .setTrackSelector(selector)
+            .setBandwidthMeter(bandwidthMeter)
+            .build().also { p ->
+                p.playWhenReady = true
+                p.addListener(object : Player.Listener {
+                    override fun onVideoSizeChanged(videoSize: VideoSize) {
+                        if (videoSize.height > 0) {
+                            activeResLabel = "AUTO • ${videoSize.height}p"
+                            if (osdBanner.visibility == View.VISIBLE) {
+                                osdStatus.text = activeResLabel
+                                osdStatus.visibility = View.VISIBLE
+                            }
+                        }
+                    }
+
+                    override fun onPlaybackStateChanged(playbackState: Int) {
+                        when (playbackState) {
+                            Player.STATE_BUFFERING -> showStatus("Memuat... ($activeResLabel)")
+                            Player.STATE_READY -> {
+                                retryCount = 0
+                                handler.removeCallbacks(retryRunnable)
+                                osdStatus.text = activeResLabel
+                                osdStatus.visibility = View.VISIBLE
+                                scheduleHideOsd()
+                            }
+                            else -> Unit
+                        }
+                    }
+
+                    override fun onPlayerError(error: PlaybackException) {
+                        handler.removeCallbacks(retryRunnable)
+                        handler.postDelayed(retryRunnable, 2000)
+                        showStatus("Gangguan stream, mencoba ulang...")
+                    }
+                })
+                playerView.player = p
+            }
     }
 
     private fun setupListView() {
@@ -190,6 +260,7 @@ class MainActivity : AppCompatActivity() {
         getPreferences(Context.MODE_PRIVATE).edit().putInt("last_index", currentIndex).apply()
 
         val ch = channels[currentIndex]
+        activeResLabel = "AUTO"
         osdChannelNumber.text = String.format("CH %02d", ch.number)
         osdChannelName.text = ch.name
         osdStatus.text = "Memuat..."
