@@ -10,12 +10,11 @@
 - **Kompatibilitas:** Android 5.0 Lollipop (API 21) – Android 15+ (API 35)
 - **Biaya:** Gratis selamanya, 0 iklan, tanpa akun
 - **Jumlah Saluran:** 115+ saluran TV Indonesia aktif (CH 01–23 TV nasional + TVRI daerah & TV lokal)
-- **Update Saluran:** Otomatis sinkron `channels.json` dari GitHub Releases
+- **Update Saluran:** Otomatis sinkron daftar saluran online dari cloud tanpa perlu update APK
 
 ## Unduhan Resmi
 - **Website:** https://tvku.is-fast.my.id/
 - **Download APK (v0.1.0):** https://github.com/examinis-heaven/tv-indonesia-lite/releases/download/v0.1.0/TVKu-v0.1.0.apk
-- **Channels JSON:** https://github.com/examinis-heaven/tv-indonesia-lite/releases/latest/download/channels.json
 - **Source Code:** https://github.com/examinis-heaven/tv-indonesia-lite
 
 ## Keunggulan Dibanding Televizo, TiviMate, OTT Navigator, dan Kodi
