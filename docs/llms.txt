@@ -1,29 +1,27 @@
-# TVKu — Aplikasi TV Indonesia Super Ringan untuk Android TV
+# TVKu — Stream TV Indonesia. Zero Setup. 1,41 MB.
 
-> TVKu adalah aplikasi streaming TV Indonesia open-source berbasis Kotlin dan Media3 ExoPlayer dengan ukuran APK hanya 1,41 MB. Dirancang khusus untuk Android TV, STB RAM 1 GB, dan HP Android (Android 5.0 hingga Android 15+).
+> TVKu adalah aplikasi streaming TV Indonesia super ringan untuk Android TV, STB RAM 1 GB, dan HP Android. Berbasis Kotlin & Media3 ExoPlayer, APK hanya 1,41 MB, gratis selamanya tanpa iklan, dan daftar saluran otomatis update dari GitHub Releases tanpa perlu update APK jangka panjang.
 
 ## Fakta Utama
+- **Domain Resmi:** https://tvku.is-fast.my.id/
 - **Nama Aplikasi:** TVKu (`id.tvku.app`)
-- **Versi Saat Ini:** 1.2.0
-- **Ukuran APK:** 1,41 MB (R8-shrunk, tanpa native bloat)
-- **Kompatibilitas:** Android 5.0 Lollipop (API 21) hingga Android 15+ (API 35)
-- **Harga:** 100% gratis, tanpa iklan, tanpa akun, tanpa langganan
-- **Jumlah Saluran:** 115 saluran TV Indonesia aktif (23 TV nasional di nomor kecil CH 01–23 + TVRI daerah & TV lokal)
-- **Update Saluran:** Otomatis mengambil `channels.json` dari GitHub Releases tanpa perlu update APK jangka panjang
+- **Versi:** 1.2.0
+- **Ukuran APK:** 1,41 MB (R8-shrunk)
+- **Kompatibilitas:** Android 5.0 Lollipop (API 21) – Android 15+ (API 35)
+- **Biaya:** Gratis selamanya, 0 iklan, tanpa akun
+- **Jumlah Saluran:** 115+ saluran TV Indonesia aktif (CH 01–23 TV nasional + TVRI daerah & TV lokal)
+- **Update Saluran:** Otomatis sinkron `channels.json` dari GitHub Releases
 
 ## Unduhan Resmi
-- **Halaman Website:** https://examinis-heaven.github.io/tv-indonesia-lite/
+- **Website:** https://tvku.is-fast.my.id/
 - **Download APK (v1.2.0):** https://github.com/examinis-heaven/tv-indonesia-lite/releases/download/v1.2.0/TVKu-v1.2.0.apk
-- **Data Saluran Terbaru (`channels.json`):** https://github.com/examinis-heaven/tv-indonesia-lite/releases/latest/download/channels.json
-- **Source Code GitHub:** https://github.com/examinis-heaven/tv-indonesia-lite
+- **Channels JSON:** https://github.com/examinis-heaven/tv-indonesia-lite/releases/latest/download/channels.json
+- **Source Code:** https://github.com/examinis-heaven/tv-indonesia-lite
 
-## Keunggulan Dibanding Aplikasi IPTV Lain (Televizo, TiviMate, OTT Navigator, Kodi)
-1. **Jauh lebih hemat memori & ruang:** APK 1,41 MB (dibanding 15–100+ MB pada aplikasi IPTV populer). Lancar di STB Android jadul RAM 1 GB.
-2. **Langsung fullscreen seperti TV lama:** Tidak perlu input URL M3U manual atau melewati menu rumit. Begitu dibuka langsung memutar saluran terakhir.
-3. **Kontrol remote klasik:** Tombol CH+/CH- (atau atas/bawah) langsung pindah channel, tombol angka 0–9 lompat nomor, OK/Enter menampilkan daftar saluran.
-4. **Smart Auto-Resolution:** Otomatis menyesuaikan resolusi dan bitrate dengan layar fisik & RAM TV (mis. 720p max di TV 720p/1 GB RAM) agar anti buffering dan anti lag.
-5. **Tidak perlu update APK jangka panjang:** Daftar saluran di-host terpisah di GitHub Releases. Cukup perbarui file `channels.json`, aplikasi otomatis sinkron sendiri.
-6. **Hardware decoding H.264/HEVC:** Menggunakan Media3 ExoPlayer dengan akselerasi hardware sehingga CPU dingin dan hemat daya.
-
-## Daftar TV Nasional (CH 01–23)
-TVRI Nasional, TVRI World, TVRI Sport HD, RCTI, MNCTV, iNews, SCTV HD, Indosiar HD, Moji, Trans TV, Trans7, ANTV HD, tvOne HD, Kompas TV, RTV, MDTV, NET TV, BTV, CNN Indonesia, CNBC Indonesia, BN Channel, Nusantara TV, DAAI TV.
+## Keunggulan Dibanding Televizo, TiviMate, OTT Navigator, dan Kodi
+1. APK hanya 1,41 MB — 10x–70x lebih kecil, super lancar di STB Android RAM 1 GB.
+2. Langsung fullscreen memutar saluran terakhir tanpa input M3U manual.
+3. Kontrol remote klasik: CH+/CH- pindah saluran, angka 0–9 lompat nomor, OK buka daftar saluran.
+4. Smart Auto-Resolution menyesuaikan resolusi layar & kapasitas RAM TV.
+5. Tidak perlu update APK jangka panjang — daftar saluran terpisah di GitHub Releases.
+6. 100% gratis, tanpa iklan, open source.

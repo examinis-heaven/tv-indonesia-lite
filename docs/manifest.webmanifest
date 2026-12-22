@@ -1,10 +1,10 @@
 {
-  "name": "TVKu — Aplikasi TV Indonesia Super Ringan",
+  "name": "TVKu — TV Indonesia Super Ringan",
   "short_name": "TVKu",
-  "description": "Streaming TV Indonesia gratis tanpa kabel untuk Android TV, STB, dan HP. APK hanya 1,41 MB.",
+  "description": "Streaming TV Indonesia gratis tanpa kabel untuk Android TV, STB, dan HP. APK 1,41 MB.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#09090B",
-  "theme_color": "#B71C1C",
+  "background_color": "#0B0F12",
+  "theme_color": "#00E5BC",
   "lang": "id"
 }
