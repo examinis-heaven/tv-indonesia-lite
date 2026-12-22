@@ -268,7 +268,7 @@ class MainActivity : AppCompatActivity() {
                 playChannel(currentIndex - 1)
                 true
             }
-            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_LIST -> {
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_MENU, KeyEvent.KEYCODE_GUIDE -> {
                 toggleChannelList()
                 true
             }
