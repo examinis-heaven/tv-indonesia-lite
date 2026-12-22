@@ -338,8 +338,16 @@
           <p class="section-sub">TV nasional menempati nomor kecil (<code>CH 01 – CH 23</code>) supaya mudah dihafal seluruh anggota keluarga.</p>
         </div>
         <div class="channel-toolbar">
-          <input class="search-input" id="channelSearch" type="search" placeholder="Search channel (RCTI, Indosiar, SCTV, TVRI)..." aria-label="Cari saluran TV" />
-          <span class="tv-hint" id="channelCountBadge">Loading live channel list...</span>
+          <div class="filter-pills" id="channelFilters" role="tablist" aria-label="Filter kategori saluran">
+            <button class="filter-pill active" data-cat="all" type="button">Semua</button>
+            <button class="filter-pill" data-cat="nasional" type="button">TV Nasional</button>
+            <button class="filter-pill" data-cat="tvri" type="button">TVRI</button>
+            <button class="filter-pill" data-cat="lokal" type="button">Lokal</button>
+          </div>
+          <input class="search-input" id="channelSearch" type="search" placeholder="Cari saluran (RCTI, Indosiar, SCTV, TVRI)..." aria-label="Cari saluran TV" />
+        </div>
+        <div class="channel-meta">
+          <span class="tv-hint" id="channelCountBadge">Memuat daftar saluran...</span>
         </div>
         <div class="channel-grid" id="channelGrid"></div>
       </div>

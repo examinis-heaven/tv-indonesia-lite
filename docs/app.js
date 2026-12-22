@@ -62,36 +62,62 @@ btnPrev?.addEventListener("click", () => {
 
 // Live channel directory
 let allChannels = [...NATIONAL_FALLBACK];
+let activeCat = "all";
 const gridEl = document.getElementById("channelGrid");
 const countEl = document.getElementById("channelCountBadge");
 const searchEl = document.getElementById("channelSearch");
+const filterWrap = document.getElementById("channelFilters");
+
+function matchesCategory(ch, cat) {
+  if (cat === "all") return true;
+  if (cat === "nasional") return ch.number <= 23;
+  if (cat === "tvri") return ch.name.toLowerCase().includes("tvri");
+  if (cat === "lokal") return ch.number > 23 && !ch.name.toLowerCase().includes("tvri");
+  return true;
+}
 
 function renderGrid(filter = "") {
   const q = filter.trim().toLowerCase();
-  const items = q
-    ? allChannels.filter(
-        (c) =>
-          c.name.toLowerCase().includes(q) || String(c.number).includes(q)
-      )
-    : allChannels.slice(0, 28);
+  let items = allChannels.filter((c) => matchesCategory(c, activeCat));
+  if (q) {
+    items = items.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) || String(c.number).includes(q)
+    );
+  } else if (activeCat === "all") {
+    items = items.slice(0, 32);
+  }
 
   if (!gridEl) return;
-  gridEl.innerHTML = items
-    .map(
-      (c) =>
-        `<div class="ch-item"><span class="ch-num">${String(c.number).padStart(
-          2,
-          "0"
-        )}</span><span>${escapeHtml(c.name)}</span></div>`
-    )
-    .join("");
+  if (items.length === 0) {
+    gridEl.innerHTML = `<div class="ch-empty">Saluran tidak ditemukan. Coba kata kunci lain.</div>`;
+  } else {
+    gridEl.innerHTML = items
+      .map((c) => {
+        const isNat = c.number <= 23;
+        return `<div class="ch-item${isNat ? " ch-nat" : ""}">
+          <span class="ch-num">${String(c.number).padStart(2, "0")}</span>
+          <span class="ch-name">${escapeHtml(c.name)}</span>
+          <span class="ch-live" title="Aktif"></span>
+        </div>`;
+      })
+      .join("");
+  }
 
   if (countEl) {
     countEl.textContent = q
-      ? `Menampilkan ${items.length} hasil dari ${allChannels.length} saluran`
+      ? `Menampilkan ${items.length} hasil pencarian`
       : `Menampilkan ${items.length} dari ${allChannels.length} saluran aktif`;
   }
 }
+
+filterWrap?.addEventListener("click", (e) => {
+  const btn = e.target.closest(".filter-pill");
+  if (!btn) return;
+  activeCat = btn.dataset.cat || "all";
+  filterWrap.querySelectorAll(".filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+  renderGrid(searchEl?.value || "");
+});
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, (m) => {
