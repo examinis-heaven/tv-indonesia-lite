@@ -11,8 +11,11 @@ android {
         applicationId = "id.tvku.app"
         minSdk = 21
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
+
+        // Strip unused language translations to shrink APK
+        resourceConfigurations += listOf("id", "en")
 
         buildConfigField(
             "String",
@@ -27,7 +30,14 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            // Sign with debug key so anyone can sideload and update cleanly over v1.1.0
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -38,6 +48,20 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+    }
+
+    packaging {
+        resources {
+            excludes += listOf(
+                "META-INF/DEPENDENCIES",
+                "META-INF/LICENSE",
+                "META-INF/LICENSE.txt",
+                "META-INF/NOTICE",
+                "META-INF/NOTICE.txt",
+                "META-INF/*.kotlin_module",
+                "DebugProbesKt.bin"
+            )
+        }
     }
 }
 
