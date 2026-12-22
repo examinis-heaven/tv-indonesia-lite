@@ -5,7 +5,7 @@
 ## Fakta Utama
 - **Domain Resmi:** https://tvku.is-fast.my.id/
 - **Nama Aplikasi:** TVKu (`id.tvku.app`)
-- **Versi:** 1.2.0
+- **Versi:** 0.1.0
 - **Ukuran APK:** 1,41 MB (R8-shrunk)
 - **Kompatibilitas:** Android 5.0 Lollipop (API 21) – Android 15+ (API 35)
 - **Biaya:** Gratis selamanya, 0 iklan, tanpa akun
@@ -14,7 +14,7 @@
 
 ## Unduhan Resmi
 - **Website:** https://tvku.is-fast.my.id/
-- **Download APK (v1.2.0):** https://github.com/examinis-heaven/tv-indonesia-lite/releases/download/v1.2.0/TVKu-v1.2.0.apk
+- **Download APK (v0.1.0):** https://github.com/examinis-heaven/tv-indonesia-lite/releases/download/v0.1.0/TVKu-v0.1.0.apk
 - **Channels JSON:** https://github.com/examinis-heaven/tv-indonesia-lite/releases/latest/download/channels.json
 - **Source Code:** https://github.com/examinis-heaven/tv-indonesia-lite
 

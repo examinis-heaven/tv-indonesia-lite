@@ -238,7 +238,7 @@ class MainActivity : AppCompatActivity() {
         val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, labels) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val v = super.getView(position, convertView, parent) as TextView
-                v.setTextColor(if (position == currentIndex) Color.parseColor("#FFD54F") else Color.WHITE)
+                v.setTextColor(if (position == currentIndex) Color.parseColor("#00E5BC") else Color.parseColor("#F8FAFC"))
                 v.textSize = 17f
                 v.setPadding(16, 14, 16, 14)
                 return v
