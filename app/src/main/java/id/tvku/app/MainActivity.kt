@@ -27,11 +27,14 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.VideoSize
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.trackselection.AdaptiveTrackSelection
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
+import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -89,10 +92,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private val retryRunnable = Runnable {
-        if (channels.isNotEmpty() && retryCount < 3) {
+        if (channels.isNotEmpty() && retryCount < 4) {
             retryCount++
             startStream(channels[currentIndex])
-            showStatus("Mencoba ulang ($retryCount/3)...")
+            showStatus("Menyesuaikan jaringan ($retryCount/4)...")
         } else {
             showStatus("Sinyal lemah — tekan CH+ / CH- untuk ganti")
         }
@@ -192,8 +195,19 @@ class MainActivity : AppCompatActivity() {
     private fun initPlayer() {
         detectSmartResolutionLimit()
         val maxBitrate = if (smartMaxH <= 720) 4_500_000 else 8_500_000
-        val bandwidthMeter = DefaultBandwidthMeter.Builder(this).build()
-        val selector = DefaultTrackSelector(this).apply {
+        val bandwidthMeter = DefaultBandwidthMeter.Builder(this)
+            .setInitialBitrateEstimate(1_200_000L) // Safe 480p-first start on choppy networks
+            .build()
+
+        // ABR: drop quality quickly on weak signal, wait longer before upgrading
+        val abrFactory = AdaptiveTrackSelection.Factory(
+            /* minDurationForQualityIncreaseMs = */ 15_000,
+            /* maxDurationForQualityDecreaseMs = */ 4_000,
+            /* minDurationToRetainAfterDiscardMs = */ 15_000,
+            /* bandwidthFraction = */ 0.65f
+        )
+
+        val selector = DefaultTrackSelector(this, abrFactory).apply {
             setParameters(
                 buildUponParameters()
                     .setMaxVideoSize(smartMaxW, smartMaxH)
@@ -206,15 +220,30 @@ class MainActivity : AppCompatActivity() {
         }
         trackSelector = selector
 
+        // Smart buffer tuned for unstable / choppy home Wi-Fi or mobile internet
+        val loadControl = DefaultLoadControl.Builder()
+            .setBufferDurationsMs(
+                /* minBufferMs = */ 15_000,
+                /* maxBufferMs = */ 50_000,
+                /* bufferForPlaybackMs = */ 2_500,
+                /* bufferForPlaybackAfterRebufferMs = */ 5_000
+            )
+            .setPrioritizeTimeOverSizeThresholds(true)
+            .build()
+
+        // Hold last good frame instead of flashing black during retries/zapping
+        playerView.setKeepContentOnPlayerReset(true)
+
         player = ExoPlayer.Builder(this)
             .setTrackSelector(selector)
+            .setLoadControl(loadControl)
             .setBandwidthMeter(bandwidthMeter)
             .build().also { p ->
                 p.playWhenReady = true
                 p.addListener(object : Player.Listener {
                     override fun onVideoSizeChanged(videoSize: VideoSize) {
                         if (videoSize.height > 0) {
-                            activeResLabel = "AUTO • ${videoSize.height}p"
+                            activeResLabel = "OTOMATIS • ${videoSize.height}p"
                             if (osdBanner.visibility == View.VISIBLE) {
                                 osdStatus.text = activeResLabel
                                 osdStatus.visibility = View.VISIBLE
@@ -224,7 +253,7 @@ class MainActivity : AppCompatActivity() {
 
                     override fun onPlaybackStateChanged(playbackState: Int) {
                         when (playbackState) {
-                            Player.STATE_BUFFERING -> showStatus("Memuat... ($activeResLabel)")
+                            Player.STATE_BUFFERING -> showStatus("Menyesuaikan jaringan... ($activeResLabel)")
                             Player.STATE_READY -> {
                                 retryCount = 0
                                 handler.removeCallbacks(retryRunnable)
@@ -238,8 +267,9 @@ class MainActivity : AppCompatActivity() {
 
                     override fun onPlayerError(error: PlaybackException) {
                         handler.removeCallbacks(retryRunnable)
-                        handler.postDelayed(retryRunnable, 2000)
-                        showStatus("Gangguan stream, mencoba ulang...")
+                        val delayMs = (1000L * (1 shl retryCount.coerceAtMost(2)))
+                        handler.postDelayed(retryRunnable, delayMs)
+                        showStatus("Menyesuaikan jaringan...")
                     }
                 })
                 playerView.player = p
@@ -363,11 +393,17 @@ class MainActivity : AppCompatActivity() {
             httpFactory.setDefaultRequestProperties(mapOf("Referer" to ch.referer))
         }
 
+        val errorPolicy = DefaultLoadErrorHandlingPolicy(/* minimumLoadableRetryCount = */ 5)
         val mediaItem = MediaItem.fromUri(ch.url)
         val source = if (ch.url.contains(".m3u8", ignoreCase = true)) {
-            HlsMediaSource.Factory(httpFactory).createMediaSource(mediaItem)
+            HlsMediaSource.Factory(httpFactory)
+                .setLoadErrorHandlingPolicy(errorPolicy)
+                .setAllowChunklessPreparation(true)
+                .createMediaSource(mediaItem)
         } else {
-            DefaultMediaSourceFactory(httpFactory).createMediaSource(mediaItem)
+            DefaultMediaSourceFactory(httpFactory)
+                .setLoadErrorHandlingPolicy(errorPolicy)
+                .createMediaSource(mediaItem)
         }
 
         p.setMediaSource(source)
