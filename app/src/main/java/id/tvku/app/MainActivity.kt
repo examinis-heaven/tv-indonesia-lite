@@ -8,7 +8,9 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.GestureDetector
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -45,6 +47,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var osdChannelName: TextView
     private lateinit var osdStatus: TextView
     private lateinit var dialText: TextView
+    private lateinit var touchControls: LinearLayout
+    private lateinit var btnChPrev: TextView
+    private lateinit var btnChannelList: TextView
+    private lateinit var btnChNext: TextView
+    private lateinit var gestureDetector: GestureDetector
     private lateinit var channelListPanel: LinearLayout
     private lateinit var listHeader: TextView
     private lateinit var channelListView: ListView
@@ -64,6 +71,7 @@ class MainActivity : AppCompatActivity() {
 
     private val hideOsdRunnable = Runnable {
         osdBanner.visibility = View.GONE
+        touchControls.visibility = View.GONE
     }
 
     private val commitDialRunnable = Runnable {
@@ -102,9 +110,15 @@ class MainActivity : AppCompatActivity() {
         osdChannelName = findViewById(R.id.osdChannelName)
         osdStatus = findViewById(R.id.osdStatus)
         dialText = findViewById(R.id.dialText)
+        touchControls = findViewById(R.id.touchControls)
+        btnChPrev = findViewById(R.id.btnChPrev)
+        btnChannelList = findViewById(R.id.btnChannelList)
+        btnChNext = findViewById(R.id.btnChNext)
         channelListPanel = findViewById(R.id.channelListPanel)
         listHeader = findViewById(R.id.listHeader)
         channelListView = findViewById(R.id.channelListView)
+
+        setupTouchControls()
 
         channels = ChannelRepo.loadLocal(this)
         val savedIndex = getPreferences(Context.MODE_PRIVATE).getInt("last_index", 0)
@@ -230,6 +244,71 @@ class MainActivity : AppCompatActivity() {
                 })
                 playerView.player = p
             }
+    }
+
+    private fun setupTouchControls() {
+        btnChPrev.setOnClickListener {
+            playChannel(currentIndex - 1)
+            touchControls.visibility = View.VISIBLE
+            scheduleHideOsd(3500)
+        }
+        btnChNext.setOnClickListener {
+            playChannel(currentIndex + 1)
+            touchControls.visibility = View.VISIBLE
+            scheduleHideOsd(3500)
+        }
+        btnChannelList.setOnClickListener {
+            touchControls.visibility = View.GONE
+            toggleChannelList()
+        }
+
+        gestureDetector = GestureDetector(
+            this,
+            object : GestureDetector.SimpleOnGestureListener() {
+                override fun onDown(e: MotionEvent): Boolean = true
+
+                override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
+                    if (channelListPanel.visibility == View.VISIBLE) return false
+                    val show = touchControls.visibility != View.VISIBLE
+                    if (show) {
+                        if (channels.isNotEmpty()) {
+                            val ch = channels[currentIndex]
+                            osdChannelNumber.text = String.format("CH %02d", ch.number)
+                            osdChannelName.text = ch.name
+                            osdStatus.text = activeResLabel
+                            osdStatus.visibility = View.VISIBLE
+                        }
+                        osdBanner.visibility = View.VISIBLE
+                        touchControls.visibility = View.VISIBLE
+                        scheduleHideOsd(3500)
+                    } else {
+                        osdBanner.visibility = View.GONE
+                        touchControls.visibility = View.GONE
+                    }
+                    return true
+                }
+
+                override fun onFling(
+                    e1: MotionEvent?,
+                    e2: MotionEvent,
+                    velocityX: Float,
+                    velocityY: Float
+                ): Boolean {
+                    if (channelListPanel.visibility == View.VISIBLE || e1 == null) return false
+                    val dy = e2.y - e1.y
+                    val dx = e2.x - e1.x
+                    if (kotlin.math.abs(dy) > kotlin.math.abs(dx) && kotlin.math.abs(dy) > 90f) {
+                        if (dy < 0) playChannel(currentIndex + 1) else playChannel(currentIndex - 1)
+                        return true
+                    }
+                    return false
+                }
+            }
+        )
+
+        playerView.setOnTouchListener { _, event ->
+            if (channelListPanel.visibility == View.VISIBLE) false else gestureDetector.onTouchEvent(event)
+        }
     }
 
     private fun setupListView() {
